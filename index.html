@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>For Hari ❤️</title>
+
+    <style>
+        body {
+            background: linear-gradient(to bottom right, #ffccd5, #ffe6f0);
+            font-family: Arial, sans-serif;
+            text-align: center;
+            padding: 20px;
+            overflow-x: hidden;
+        }
+
+        h1 { color: #ff3366; margin-top: 20px; }
+        h2 { color: #cc0052; }
+
+        img {
+            width: 260px;
+            border-radius: 20px;
+            margin-top: 20px;
+            box-shadow: 0 6px 18px rgba(0,0,0,0.35);
+        }
+
+        p {
+            font-size: 18px;
+            color: #333;
+            margin: 8px;
+        }
+
+        button {
+            background-color: #ff3366;
+            color: white;
+            border: none;
+            padding: 12px 22px;
+            font-size: 18px;
+            border-radius: 25px;
+            cursor: pointer;
+            margin: 10px;
+        }
+
+        button:hover { background-color: #e62e5c; }
+
+        /* Password */
+        #passwordScreen {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+        }
+
+        #passwordInput {
+            padding: 10px;
+            font-size: 18px;
+            border-radius: 10px;
+            border: 1px solid #ccc;
+            margin-top: 10px;
+        }
+
+        #loveQuotes {
+            display: none;
+            margin-top: 20px;
+        }
+
+        .signature {
+            margin-top: 25px;
+            font-size: 20px;
+            color: #ff3366;
+            font-weight: bold;
+        }
+
+        /* Hearts */
+        .heart {
+            position: fixed;
+            top: -10px;
+            color: red;
+            font-size: 20px;
+            animation: fall 5s linear infinite;
+        }
+
+        @keyframes fall {
+            0% { transform: translateY(0); opacity: 1; }
+            100% { transform: translateY(100vh); opacity: 0; }
+        }
+    </style>
+</head>
+
+<body>
+
+<!-- 🔐 PASSWORD SECTION -->
+<div id="passwordScreen">
+    <h1>🔐 Enter Password</h1>
+    <p>Only for Hari ❤️</p>
+
+    <input type="password" id="passwordInput" placeholder="DD.MM.YYYY">
+
+    <p style="font-size:14px; color:#cc0052;">
+        Our special date 🌹 (DD.MM.YYYY)
+    </p>
+
+    <button onclick="checkPassword()">Unlock 💖</button>
+    <p id="errorMsg" style="color:red;"></p>
+</div>
+
+<!-- 🌸 MAIN CONTENT -->
+<div id="mainContent" style="display:none;">
+
+<h1>🎉 Happy 6th Month Anniversary My Love ❤️</h1>
+
+<p style="color:#cc0052; line-height:1.7;">
+    If love had a face, it would look like you ❤️<br>
+    If forever had a meaning, it would feel like us.<br><br>
+
+    <strong>I love you, Hari ❤️</strong><br>
+    I promise to hold your hand through all of life’s ups and downs 🤍<br>
+    I promise that my love for you will never fade, only grow 🌹
+</p>
+
+<!-- 🖼️ ONE PHOTO -->
+<img src="https://i.postimg.cc/fbCTfg4b/Snapchat-593684313.jpg" alt="Sathya & Hari">
+
+<br><br>
+
+<!-- 🎵 MUSIC + 💖 MESSAGE BUTTONS -->
+<button onclick="playMusic()">🎵 Tap to Play Music</button>
+<button onclick="showLove()">💖 Tap Me Hari</button>
+
+<!-- ❤️ 20 LOVE QUOTES -->
+<div id="loveQuotes">
+    <p>You're my everything 💖</p>
+    <p>You are my whole world 💗</p>
+    <p>You are the best thing that ever happened to me 💓</p>
+    <p>You are my life and my reason to smile 💞</p>
+    <p>You mean more to me than words can explain 💘</p>
+    <p>You complete me in every way 💝</p>
+    <p>You are my happiness 💟</p>
+    <p>You are my safe place ❤️‍🔥</p>
+    <p>You are my heart and soul ❤️‍🩹</p>
+    <p>You are my forever 🫶</p>
+    <p>You are my dream come true 😍</p>
+    <p>You are the love of my life 🥰</p>
+    <p>You are my strength and my peace 💕</p>
+    <p>You are my today and all my tomorrows 💌</p>
+    <p>You are my sunshine on dark days ☀️💖</p>
+    <p>You are my home 🏡❤️</p>
+    <p>You are my greatest blessing 🙏💗</p>
+    <p>You are my favorite person 😘</p>
+    <p>You are the reason my heart feels full 💖✨</p>
+    <p>You are all I ever wanted and more 💍❤️</p>
+</div>
+
+<!-- 🌸 ROMANTIC TEXT -->
+<p style="font-size:18px; color:#cc0052; margin-top:25px; line-height:1.6;">
+    More than anyone else in this world, it’s you whom I love the most.<br>
+    My only wish is to walk beside you for a lifetime, like your shadow.<br>
+    Will you give me a place in your life?
+</p>
+
+<!-- 💍 WILL YOU MARRY ME -->
+<div style="margin-top:30px;">
+    <h2>Hari, will you marry me? 💍❤️</h2>
+    <button onclick="answerYes()">YES 💖</button>
+    <button onclick="answerYes()">ALWAYS 🫶</button>
+    <p id="answer" style="font-size:20px; color:#cc0052; margin-top:15px;"></p>
+</div>
+
+<div class="signature">
+    Forever yours,<br>
+    Sathya 💖
+</div>
+
+</div>
+
+<!-- 🎶 MUSIC -->
+<audio id="bgMusic" loop>
+    <source src="https://files.catbox.moe/oy69bf.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+    const correctPassword = "30.06.2025";
+
+    function checkPassword() {
+        const entered = document.getElementById("passwordInput").value;
+        if (entered === correctPassword) {
+            document.getElementById("passwordScreen").style.display = "none";
+            document.getElementById("mainContent").style.display = "block";
+        } else {
+            document.getElementById("errorMsg").innerText = "Wrong password 💔 Try again";
+        }
+    }
+
+    function playMusic() {
+        document.getElementById("bgMusic").play();
+    }
+
+    function showLove() {
+        document.getElementById("loveQuotes").style.display = "block";
+    }
+
+    function answerYes() {
+        document.getElementById("answer").innerHTML =
+            "You just made me the happiest person alive 🥹💖<br>Forever starts now ❤️";
+    }
+
+    setInterval(() => {
+        let heart = document.createElement("div");
+        heart.className = "heart";
+        heart.innerHTML = "❤️";
+        heart.style.left = Math.random() * 100 + "vw";
+        document.body.appendChild(heart);
+        setTimeout(() => heart.remove(), 5000);
+    }, 300);
+</script>
+
+</body>
+</html>
